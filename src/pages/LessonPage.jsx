@@ -12,6 +12,7 @@ import { useAuth } from "@/contexts/AuthContext"
 
 import { Button } from "@/components/ui/button"
 import LessonContent from "@/components/learning/lesson/LessonContent"
+import LessonTableOfContents from "@/components/learning/lesson/LessonTableOfContents"
 
 function LessonPage() {
     const { courseId, lessonId } = useParams()
@@ -88,7 +89,7 @@ function LessonPage() {
     }
 
     return (
-        <main className="mx-auto max-w-4xl space-y-6 p-6">
+        <main className="mx-auto max-w-7xl space-y-6 p-6">
 
             <Button
                 variant="ghost"
@@ -104,7 +105,17 @@ function LessonPage() {
                     <p className="text-muted-foreground">{lesson.description}</p>
                 )}
             </header>
-            <LessonContent content={lesson.content} />
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_340px]">
+                <div className="min-w-0">
+                    <LessonContent content={lesson.content} />
+                </div>
+
+                <aside className="lg:sticky lg:top-24 lg:self-start">
+                    <LessonTableOfContents
+                        blocks={lesson.content?.blocks ?? []}
+                    />
+                </aside>
+            </div>
             <div className="flex justify-end border-t pt-6">
                 <Button
                     onClick={handleComplete}
