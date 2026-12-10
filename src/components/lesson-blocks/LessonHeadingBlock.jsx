@@ -1,4 +1,4 @@
-function LessonHeadingBlock({ content }) {
+function LessonHeadingBlock({ content, id }) {
     const level = Math.min(6, Math.max(1, Number(content.level) || 1))
     const HeadingTag = `h${level}`
 
@@ -12,7 +12,10 @@ function LessonHeadingBlock({ content }) {
     }
 
     return (
-        <HeadingTag className={headingStyles[level]}>
+        <HeadingTag 
+            id={id}
+            className={`${headingStyles[level]} scroll-mt-24`}
+        >
             {content.text}
         </HeadingTag>
     )

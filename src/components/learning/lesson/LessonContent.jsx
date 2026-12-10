@@ -37,6 +37,7 @@ function LessonContent({ content }) {
                 return (
                     <BlockComponent
                         key={block.id}
+                        id={block.id}
                         content={block.content}
                     />
                 )
